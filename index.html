@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAB Bridge IMG | From PLAB 1 to confident UK clinical practice</title>
+<meta name="description" content="PLAB Bridge IMG is an AI-powered preparation platform for International Medical Graduates — PLAB 1 question practice, AI explanations, clinical reasoning and UK practice guidance, in one clear pathway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1729;--bg-2:#0d1f38;--panel:#12294a;--panel-2:#16315a;
+    --paper:#eef3f9;--paper-2:#e6edf6;--card:#fff;--line:#e2e9f3;--line-d:rgba(255,255,255,.10);
+    --ink:#0c1d38;--text:#0d1f3a;--muted:#5a6b86;--muted-2:#8190a8;--muted-d:#9fb2cf;
+    --emerald:#10b981;--emerald-d:#0e9b6e;--blue:#3b82f6;--blue-d:#2563eb;--amber:#d6892a;--rose:#dc4d68;
+    --disp:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:var(--body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:700;line-height:1.12;letter-spacing:-.015em;margin:0;color:var(--ink)}
+  p{margin:0}a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--emerald)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:600;font-size:15px;border-radius:999px;padding:12px 22px;cursor:pointer;border:1.5px solid transparent;transition:transform .15s,background .15s,box-shadow .15s,border-color .15s;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-em{background:var(--emerald);color:#04211a;box-shadow:0 12px 26px -10px rgba(16,185,129,.5)}.btn-em:hover{background:var(--emerald-d)}
+  .btn-light{background:#fff;color:var(--ink);border-color:var(--line)}.btn-light:hover{border-color:var(--emerald)}
+  .btn-ghost-d{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.24)}.btn-ghost-d:hover{border-color:#fff}
+  .btn-sm{padding:9px 16px;font-size:14px}
+
+  .nav{position:sticky;top:0;z-index:70;background:rgba(10,23,41,.92);backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid var(--line-d)}
+  .nav .row{display:flex;align-items:center;gap:18px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+  .brand .mk{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:15px;flex:none}
+  .brand b{font-family:var(--disp);font-weight:800;font-size:16px;color:#fff;line-height:1.1}
+  .brand span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted-d);margin-top:3px}
+  .navlinks{display:none;gap:20px}.navlinks a{font-size:14px;color:var(--muted-d);font-weight:500}.navlinks a:hover{color:#fff}
+  .nav .navcta{display:flex;gap:9px}
+
+  .hero{background:radial-gradient(120% 120% at 88% -10%,var(--panel-2) 0%,var(--bg-2) 45%,var(--bg) 88%);color:#fff;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(45% 45% at 6% 120%,rgba(59,130,246,.16),transparent 70%);pointer-events:none}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:42px;align-items:center;padding:58px 0 68px}
+  .hero h1{font-size:clamp(33px,4.8vw,53px);color:#fff;font-weight:800;margin-top:18px;letter-spacing:-.025em;max-width:16ch}
+  .hero h1 em{font-style:normal;color:#5fa0ff}
+  .hero .lede{margin-top:20px;color:#c3d2e6;font-size:clamp(16px,1.6vw,18.5px);max-width:52ch}
+  .hero .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .micro{margin-top:24px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .micro span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#c3d2e6;background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:999px;padding:6px 13px}
+  .hero .micro span i{width:6px;height:6px;border-radius:50%;background:#5fa0ff;flex:none}
+
+  /* question mockup */
+  .mock{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid var(--line-d);border-radius:20px;padding:22px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+  .mock .qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .mock .qh .qn{font-family:var(--mono);font-size:10.5px;color:var(--muted-d);letter-spacing:.5px}
+  .mock .qh .tag{font-family:var(--disp);font-weight:700;font-size:10.5px;color:#9fc2ff;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.3);border-radius:999px;padding:4px 10px}
+  .mock .qtxt{color:#fff;font-size:14.5px;line-height:1.45;margin-bottom:14px}
+  .opt{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:10px;padding:10px 13px;margin-bottom:8px;font-size:13px;color:#dbe6f3}
+  .opt .k{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:11px;flex:none}
+  .opt.correct{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4)}
+  .opt.correct .k{background:var(--emerald);color:#04211a}
+  .opt.correct .tick{margin-left:auto;color:var(--emerald);font-weight:700}
+  .ai{margin-top:12px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.25);border-radius:12px;padding:13px 15px}
+  .ai .al{font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:#9fc2ff;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .ai .al i{width:6px;height:6px;border-radius:50%;background:#5fa0ff}
+  .ai p{font-size:13px;color:#dbe6f3;line-height:1.5}
+
+  section{padding:74px 0}
+  .sec-eye{display:flex;align-items:center;gap:12px}.sec-eye:before{content:"";width:30px;height:1.5px;background:var(--blue)}
+  .sec-head{max-width:66ch}.sec-head h2{font-size:clamp(26px,3.5vw,40px);margin:14px 0 0}
+  .sec-head p.sub{margin-top:15px;color:var(--muted);max-width:64ch;font-size:16.5px}
+  .sec-head .eyebrow{color:#2f7de0}
+
+  .inside{background:var(--card)}
+  .qgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:34px}
+  .q{display:flex;gap:11px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--text);align-items:center}
+  .q .tk{color:#2f7de0;font-weight:700;flex:none}
+
+  .how{background:var(--bg);color:#fff}
+  .steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:38px}
+  .stepc{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line-d);border-radius:16px;padding:24px}
+  .stepc .num{font-family:var(--disp);font-weight:800;font-size:14px;color:#5fa0ff;background:rgba(59,130,246,.16);width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .stepc h3{color:#fff;font-size:17px;margin-top:16px}.stepc p{font-size:13.5px;color:var(--muted-d);margin-top:8px}
+
+  .who{background:var(--paper)}
+  .whochips{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+  .whochips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;color:var(--text);font-weight:500}
+  .whyband{margin-top:30px;background:linear-gradient(135deg,var(--panel),var(--bg-2));border:1px solid var(--line-d);border-radius:18px;padding:28px;color:#fff}
+  .whyband h3{color:#fff;font-size:20px}.whyband p{color:var(--muted-d);margin-top:10px;font-size:15px}
+
+  .pricing{background:var(--card)}
+  .prgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px}
+  .prcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+  .prcard.feat{border-color:var(--blue);box-shadow:0 24px 50px -30px rgba(59,130,246,.45)}
+  .prcard .tag{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#2f7de0}
+  .prcard h3{font-size:18px;margin-top:8px}
+  .prcard .price{font-family:var(--disp);font-weight:800;font-size:26px;color:var(--ink);margin-top:14px;line-height:1}
+  .prcard .price small{font-size:13px;color:var(--muted);font-weight:500}
+  .prcard p{font-size:13px;color:var(--muted);margin-top:10px}
+  .prcard .act{margin-top:auto;padding-top:18px}
+  .prnote{margin-top:18px;font-size:12.5px;color:var(--muted-2);text-align:center}
+
+  .extended{background:var(--bg);color:#fff}.extended .sec-head h2{color:#fff}.extended .sec-head p.sub{color:var(--muted-d)}
+  .extwrap{margin-top:36px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line-d);border-radius:20px;overflow:hidden}
+  .extblock{padding:30px 32px;border-bottom:1px solid var(--line-d)}.extblock:last-child{border-bottom:0}
+  .extblock .sl{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:#5fa0ff;margin-bottom:12px}
+  .extblock h3{font-size:21px;margin-bottom:10px;color:#fff}
+  .extblock p{font-size:15px;color:#cdd9e8;margin-bottom:12px}.extblock p:last-child{margin-bottom:0}
+  .extblock ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .extblock ul li{display:flex;gap:10px;font-size:14.5px;color:var(--muted-d)}.extblock ul li .tk{color:#5fa0ff;font-weight:700;flex:none}
+  .fintbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  .fintbl td{padding:9px 4px;border-bottom:1px solid var(--line-d);color:#cdd9e8}
+  .fintbl td:last-child{text-align:right;font-family:var(--disp);font-weight:700;color:#fff}
+  .fintbl tr:last-child td{border-bottom:0}.fintbl td .pos{color:var(--emerald)}
+  .extdisc{margin-top:14px;font-size:12px;color:#e7ad5b;background:rgba(214,137,42,.12);border:1px solid rgba(214,137,42,.3);border-radius:8px;padding:11px 13px;line-height:1.55}
+
+  .final{background:radial-gradient(120% 130% at 12% -20%,var(--panel) 0%,var(--bg) 70%);text-align:center;color:#fff}
+  .final h2{color:#fff;font-size:clamp(28px,4vw,44px);max-width:20ch;margin:14px auto 0}
+  .final p{color:#c3d2e6;margin:16px auto 0;max-width:54ch}
+  .final .cta{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .final .det{margin-top:26px;font-size:13.5px;color:var(--muted-d);line-height:1.8}
+
+  footer{background:var(--bg);color:var(--muted-d);border-top:1px solid var(--line-d)}
+  footer .ftop{display:grid;grid-template-columns:1fr;gap:24px;padding:42px 0 14px}
+  footer h4{color:#fff;font-size:14px;font-family:var(--disp);font-weight:700;margin-bottom:12px}
+  footer a{color:var(--muted-d);font-size:14px;display:block;margin-bottom:7px}footer a:hover{color:#5fa0ff}
+  footer .disc{border-top:1px solid var(--line-d);padding:18px 0 40px;font-size:11.5px;color:var(--muted-2);line-height:1.7;max-width:92ch}
+
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+  @media (min-width:760px){
+    .navlinks{display:flex}
+    .hero-in{grid-template-columns:1.02fr .98fr;padding:72px 0 82px}
+    .qgrid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .prgrid{grid-template-columns:repeat(4,1fr)}
+    footer .ftop{grid-template-columns:2fr 1fr 1fr}
+  }
+  @media (min-width:1040px){.qgrid{grid-template-columns:repeat(3,1fr)}}
+  @media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap row">
+  <a class="brand" href="#top"><span class="mk">PB</span><span><b>PLAB Bridge IMG</b><span>A Webb education product</span></span></a>
+  <div class="navlinks">
+    <a href="#inside">What's inside</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#briefing">Full briefing</a>
+  </div>
+  <div class="navcta"><a class="btn btn-em btn-sm" href="#contact">Start preparing</a></div>
+</div></nav>
+
+<main id="top">
+  <header class="hero"><div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">AI-powered PLAB 1 &amp; UK practice support</span>
+      <h1>From PLAB 1 to <em>confident UK practice.</em></h1>
+      <p class="lede">An AI-powered platform for International Medical Graduates: PLAB 1 question practice, explanations that teach the reasoning, UK guideline-based learning and real preparation for working in the NHS &mdash; in one clear pathway, not scattered across PDFs and WhatsApp groups.</p>
+      <div class="cta">
+        <a class="btn btn-em" href="#contact">Start preparing</a>
+        <a class="btn btn-ghost-d" href="#how">See how it works</a>
+      </div>
+      <div class="micro">
+        <span><i></i>AI explanations</span>
+        <span><i></i>UK guideline-based</span>
+        <span><i></i>Exam &rarr; practice bridge</span>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="qh"><span class="qn">PLAB 1 &middot; Question 42 of 180</span><span class="tag">Cardiology</span></div>
+      <div class="qtxt">A 64-year-old presents with central chest pain radiating to the left arm, sweating and nausea for 40 minutes. What is the most appropriate immediate management?</div>
+      <div class="opt"><span class="k">A</span>Reassure and discharge</div>
+      <div class="opt correct"><span class="k">B</span>Aspirin, oxygen if hypoxic, and urgent ECG<span class="tick">&#10003;</span></div>
+      <div class="opt"><span class="k">C</span>Outpatient echocardiogram</div>
+      <div class="ai">
+        <div class="al"><i></i>AI explanation</div>
+        <p>B is correct: this is an acute coronary syndrome until proven otherwise. UK practice prioritises an immediate ECG and aspirin. A and C delay time-critical care &mdash; here's why each is wrong&hellip;</p>
+      </div>
+    </div>
+  </div></header>
+
+  <section id="inside" class="inside"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">What's inside</span></span><h2>Everything in one structured pathway.</h2><p class="sub">Not just a question bank &mdash; the explanations, planning and UK-practice context that turn practice into understanding.</p></div>
+    <div class="qgrid">
+      <div class="q"><span class="tk">&#10003;</span>PLAB 1 question practice</div>
+      <div class="q"><span class="tk">&#10003;</span>AI-powered explanations</div>
+      <div class="q"><span class="tk">&#10003;</span>Clinical reasoning support</div>
+      <div class="q"><span class="tk">&#10003;</span>UK guideline-based learning</div>
+      <div class="q"><span class="tk">&#10003;</span>NHS practice expectations</div>
+      <div class="q"><span class="tk">&#10003;</span>Exam planning tools</div>
+      <div class="q"><span class="tk">&#10003;</span>Revision schedules</div>
+      <div class="q"><span class="tk">&#10003;</span>Topic-by-topic progress tracking</div>
+      <div class="q"><span class="tk">&#10003;</span>Mock tests &amp; feedback</div>
+      <div class="q"><span class="tk">&#10003;</span>Video lessons</div>
+      <div class="q"><span class="tk">&#10003;</span>Professional communication guidance</div>
+      <div class="q"><span class="tk">&#10003;</span>High-yield topic summaries</div>
+    </div>
+  </div></section>
+
+  <section id="how" class="how"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">How it works</span></span><h2>Study smarter, understand deeper.</h2><p class="sub">A pathway built to explain not just the answer, but the reasoning behind it &mdash; in a UK clinical context.</p></div>
+    <div class="steps">
+      <div class="stepc"><div class="num">1</div><h3>Start with a baseline</h3><p>Complete a baseline assessment or pick a study pathway to focus where it matters.</p></div>
+      <div class="stepc"><div class="num">2</div><h3>Practise &amp; understand</h3><p>Work through topics and questions; AI explains why an answer is right, why others are wrong, and the relevant UK guidance.</p></div>
+      <div class="stepc"><div class="num">3</div><h3>Track &amp; plan</h3><p>The platform generates revision plans, flags weak topics and recommends what to study next.</p></div>
+      <div class="stepc"><div class="num">4</div><h3>Bridge to practice</h3><p>Premium support connects exam prep to UK clinical expectations, communication and professional judgement.</p></div>
+    </div>
+  </div></section>
+
+  <section id="who" class="who"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">Who it's for</span></span><h2>For doctors building a career in the UK.</h2></div>
+    <div class="whochips">
+      <span>International Medical Graduates</span><span>Doctors preparing for PLAB 1</span><span>Overseas doctors seeking UK practice</span><span>Overseas medical students</span><span>Clinical educators</span><span>Medical education institutions</span>
+    </div>
+    <div class="whyband">
+      <h3>Why learners choose it</h3>
+      <p>PLAB preparation can feel confusing, expensive and fragmented &mdash; scattered question banks, WhatsApp groups, YouTube videos and PDF notes that create overload and uncertainty about what to study next. PLAB Bridge IMG gives learners a clearer pathway: practise questions, understand explanations, plan revision, track weak areas, and connect exam preparation with UK clinical practice expectations. The IMG market is international, recurring and highly motivated &mdash; new cohorts prepare every year, and many need affordable, structured digital support.</p>
+    </div>
+  </div></section>
+
+  <section id="pricing" class="pricing"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">Pricing</span></span><h2>Affordable, structured, flexible.</h2><p class="sub">Indicative pricing &mdash; get in touch for packages and institutional licences.</p></div>
+    <div class="prgrid">
+      <div class="prcard"><span class="tag">Subscription</span><h3>Monthly</h3><div class="price">&pound;19&ndash;&pound;49<small>/month</small></div><p>Full question practice, AI explanations and progress tracking.</p><div class="act"><a class="btn btn-light btn-sm" href="#contact" style="width:100%;justify-content:center">Start</a></div></div>
+      <div class="prcard feat"><span class="tag">Package</span><h3>PLAB 1 prep</h3><div class="price">&pound;99&ndash;&pound;299</div><p>A structured PLAB 1 preparation package end to end.</p><div class="act"><a class="btn btn-em btn-sm" href="#contact" style="width:100%;justify-content:center">Get the package</a></div></div>
+      <div class="prcard"><span class="tag">Premium</span><h3>Premium support</h3><div class="price">from &pound;499</div><p>Mock practice, video guidance and UK-practice preparation (&pound;199&ndash;&pound;499).</p><div class="act"><a class="btn btn-light btn-sm" href="#contact" style="width:100%;justify-content:center">Enquire</a></div></div>
+      <div class="prcard"><span class="tag">Institutions</span><h3>Institutional licence</h3><div class="price">Bespoke</div><p>For education providers and IMG support organisations.</p><div class="act"><a class="btn btn-light btn-sm" href="#contact" style="width:100%;justify-content:center">Talk to us</a></div></div>
+    </div>
+    <p class="prnote">Indicative pricing for guidance. Mock packs &pound;49&ndash;&pound;99 and video bundles &pound;99&ndash;&pound;249 also available. Final pricing confirmed on enquiry.</p>
+  </div></section>
+
+  <section id="briefing" class="extended"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">Full briefing</span></span><h2>The extended treatment.</h2><p class="sub">The complete picture for partners and investors &mdash; what it is, why it matters, and the commercial case.</p></div>
+    <div class="extwrap">
+      <div class="extblock">
+        <div class="sl">What it is</div>
+        <h3>A bridge from overseas training to UK clinical practice</h3>
+        <p>PLAB Bridge IMG is an AI-powered education and preparation platform for International Medical Graduates preparing for PLAB 1, UK clinical practice and the transition into the NHS. It combines question practice, clinical explanations, study planning, video teaching, AI-supported revision, UK practice guidance and professional development support.</p>
+        <p>It is designed for doctors qualified overseas who want structured support to prepare for UK medical expectations, clinical reasoning, exam-style questions, professional standards and the realities of practising in the UK &mdash; explaining not only the answer, but the reasoning behind it.</p>
+      </div>
+      <div class="extblock">
+        <div class="sl">Why it is investable</div>
+        <h3>A large, global, recurring education market</h3>
+        <p>International Medical Graduates actively seek structured, affordable, trustworthy preparation for UK exams and practice. Many need more than questions &mdash; they need explanations, guidance, confidence and planning that connect exam learning with real practice.</p>
+        <ul>
+          <li><span class="tk">&#10003;</span>Large international audience with recurring annual demand</li>
+          <li><span class="tk">&#10003;</span>Subscription revenue plus premium and video-course upsell</li>
+          <li><span class="tk">&#10003;</span>Institutional licensing opportunity</li>
+          <li><span class="tk">&#10003;</span>AI-supported, scalable learning that reaches learners globally</li>
+          <li><span class="tk">&#10003;</span>Can expand beyond PLAB 1 into wider IMG support</li>
+        </ul>
+      </div>
+      <div class="extblock">
+        <div class="sl">Commercial opportunity</div>
+        <h3>The planning model</h3>
+        <p>Revenue can come from monthly subscriptions, PLAB preparation packages, premium support, video courses, institutional licences and clinical-education partnerships. The Year&nbsp;1 planning model below is built bottom-up from those routes.</p>
+        <table class="fintbl">
+          <tr><td>Investment range</td><td>&pound;50,000&ndash;&pound;120,000</td></tr>
+          <tr><td>Projected Year 1 revenue</td><td>&pound;178,660</td></tr>
+          <tr><td>Estimated Year 1 costs</td><td>&pound;95,000&ndash;&pound;130,000</td></tr>
+          <tr><td>Projected Year 1 net profit</td><td><span class="pos">&pound;48,000&ndash;&pound;83,000</span></td></tr>
+          <tr><td>Projected Year 2 revenue</td><td>&pound;350,000&ndash;&pound;700,000</td></tr>
+          <tr><td>Projected Year 2 net profit</td><td><span class="pos">&pound;160,000&ndash;&pound;380,000</span></td></tr>
+        </table>
+        <div class="extdisc">These figures are planning projections only and depend on learner uptake, marketing reach, content production, clinical review costs, AI platform costs, retention and institutional partnerships.</div>
+      </div>
+      <div class="extblock">
+        <div class="sl">Investment, partnership &amp; licensing</div>
+        <h3>How to get involved</h3>
+        <p>PLAB Bridge IMG is open to investment, partnership and licensing. Investment could support clinical content development, question-bank creation, AI explanations, video production, platform build, marketing, learner onboarding and clinical review.</p>
+        <p>Partnership opportunities include clinical educators, doctors, IMG support organisations, overseas medical-education providers and institutions preparing doctors for UK practice. Licensing could let education institutions offer PLAB Bridge IMG to their learners as part of a wider preparation package.</p>
+      </div>
+      <div class="extblock">
+        <div class="sl">Core message</div>
+        <h3>Not just a question bank &mdash; a bridge to confident UK practice</h3>
+        <p>PLAB Bridge IMG helps International Medical Graduates prepare for PLAB 1 and understand UK clinical practice expectations with clearer structure, smarter revision and AI-supported learning.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="contact" class="final" style="padding:0"><div class="wrap" style="padding:82px 0">
+    <span class="eyebrow">Get started</span>
+    <h2>Prepare with structure, not chaos.</h2>
+    <p>Start your PLAB 1 preparation, or talk to us about institutional licensing for your learners.</p>
+    <div class="cta">
+      <a class="btn btn-em" href="mailto:des@webbcareconsultancy.com?subject=PLAB%20Bridge%20IMG&amp;body=Hi%2C%20I'm%20interested%20in%20PLAB%20Bridge%20IMG.%0A%0AI'm%20a%3A%20learner%20%2F%20institution%0APLAB%201%20date%20(if%20known)%3A%20">Start preparing</a>
+      <a class="btn btn-ghost-d" href="tel:02046180163">Call 020 4618 0163</a>
+    </div>
+    <p class="det"><b style="color:#fff">Webb Care Consultancy</b><br>PLAB Bridge IMG &middot; a Webb education product<br>des@webbcareconsultancy.com</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="ftop">
+    <div>
+      <a class="brand" href="#top" style="display:inline-flex;margin-bottom:14px"><span class="mk">PB</span><span><b>PLAB Bridge IMG</b><span>A Webb education product</span></span></a>
+      <p style="color:var(--muted-d);font-size:14px;max-width:46ch">AI-powered PLAB 1 preparation and UK clinical-practice support for International Medical Graduates.</p>
+    </div>
+    <div><h4>Product</h4><a href="#inside">What's inside</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#briefing">Full briefing</a></div>
+    <div><h4>Contact</h4><a href="mailto:des@webbcareconsultancy.com">des@webbcareconsultancy.com</a><a href="tel:02046180163">020 4618 0163</a><a href="#contact">Get started</a></div>
+  </div>
+  <div class="disc">PLAB Bridge IMG is a Webb Care Consultancy product. It provides educational preparation and is not affiliated with, or endorsed by, the GMC. It supports exam preparation and learning; it does not guarantee exam outcomes or registration. Always check current requirements with the GMC. Figures shown are planning projections for discussion only and are not guaranteed. &copy; 2026 Webb Care Consultancy.</div>
+</div></footer>
+</body>
+</html>
